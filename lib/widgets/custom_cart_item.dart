@@ -5,30 +5,43 @@ import 'package:open_fashion/models/cloth_model.dart';
 import 'package:open_fashion/widgets/custom_text_widget.dart';
 
 class CustomCartItem extends StatefulWidget {
-  const CustomCartItem({super.key, required this.model});
+  const CustomCartItem({
+    super.key,
+    required this.model,
+    required this.onChanged,
+    required this.qty,
+  });
 
   final ClothModel model;
+  final Function(int) onChanged;
+  final int qty;
 
   @override
   State<CustomCartItem> createState() => _CustomCartItemState();
 }
 
 class _CustomCartItemState extends State<CustomCartItem> {
-  int number = 1;
+  late int number;
+
+  @override
+  void initState() {
+    number = 1;
+    number = widget.qty;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset("assets/clothes/cloth4.png", height: 200),
+        Image.asset(widget.model.image, height: 200),
         Gap(10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Gap(10),
             SizedBox(
-              width: MediaQuery.of(context).size.width * 0.6,
               child: CustomTextWidget(
                 text: widget.model.title.toUpperCase(),
                 letterSpacing: 4,
@@ -38,7 +51,6 @@ class _CustomCartItemState extends State<CustomCartItem> {
             ),
             Gap(10),
             SizedBox(
-              width: MediaQuery.of(context).size.width * 0.6,
               child: CustomTextWidget(
                 fontWeight: FontWeight.w400,
                 text: widget.model.subTitle,
@@ -54,6 +66,7 @@ class _CustomCartItemState extends State<CustomCartItem> {
                   onTap: () {
                     if (number > 1) {
                       number--;
+                      widget.onChanged(number);
                       setState(() {});
                     }
                   },
@@ -62,7 +75,7 @@ class _CustomCartItemState extends State<CustomCartItem> {
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.black26),
                     ),
-                    child: SvgPicture.asset("assets/icons/plus.svg"),
+                    child: SvgPicture.asset("assets/icons/Plus.svg"),
                   ),
                 ),
                 Gap(20),
@@ -74,6 +87,7 @@ class _CustomCartItemState extends State<CustomCartItem> {
                 GestureDetector(
                   onTap: () {
                     number++;
+                    widget.onChanged(number);
                     setState(() {});
                   },
                   child: Container(
@@ -88,7 +102,7 @@ class _CustomCartItemState extends State<CustomCartItem> {
             ),
             Gap(40),
             CustomTextWidget(
-              text: widget.model.price,
+              text: "\$${widget.model.price}",
               color: Color(0xffDD8560),
               fontSize: 15,
             ),

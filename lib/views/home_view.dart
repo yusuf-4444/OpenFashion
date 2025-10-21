@@ -103,7 +103,7 @@ class HomeView extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                item.price,
+                                "\$${item.price}",
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 12,

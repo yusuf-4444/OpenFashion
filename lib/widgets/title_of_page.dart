@@ -3,8 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class TitleOfPage extends StatelessWidget {
-  const TitleOfPage({super.key});
-
+  const TitleOfPage({super.key, this.title = "Checkout"});
+  final String title;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -12,7 +12,7 @@ class TitleOfPage extends StatelessWidget {
         Gap(30),
         Center(
           child: Text(
-            "Checkout".toUpperCase(),
+            title.toUpperCase(),
             style: TextStyle(
               fontWeight: FontWeight.w400,
               fontSize: 18,

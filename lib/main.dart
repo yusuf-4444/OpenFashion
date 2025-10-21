@@ -14,7 +14,10 @@ class OpenFashion extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomeView(),
-      theme: ThemeData(fontFamily: GoogleFonts.tenorSans.toString()),
+      theme: ThemeData(
+        fontFamily: GoogleFonts.tenorSans.toString(),
+        scaffoldBackgroundColor: Colors.white,
+      ),
     );
   }
 }
