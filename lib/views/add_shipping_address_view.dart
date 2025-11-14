@@ -26,7 +26,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
 
   @override
   void dispose() {
-    // Clean up the controllers when the widget is disposed
     _firstNameController.dispose();
     _lastNameController.dispose();
     _addressController.dispose();
@@ -38,7 +37,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
   }
 
   void _saveAddress() {
-    // Handle save action with the controller values
     final String firstName = _firstNameController.text;
     final String lastName = _lastNameController.text;
     final String address = _addressController.text;
@@ -47,7 +45,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
     final String zipCode = _zipCodeController.text;
     final String phoneNumber = _phoneNumberController.text;
 
-    // You can now use these values to save the address
     print('First Name: $firstName');
     print('Last Name: $lastName');
     print('Address: $address');
@@ -56,7 +53,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
     print('ZIP Code: $zipCode');
     print('Phone Number: $phoneNumber');
 
-    // Add your save logic here (API call, database, etc.)
   }
 
   @override
@@ -90,7 +86,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
                     const TitleOfPage(title: "Add shipping address"),
                     const SizedBox(height: 32.0),
 
-                    // First Name & Last Name Row
                     Row(
                       children: [
                         Expanded(
@@ -110,21 +105,18 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
                     ),
                     const SizedBox(height: 16.0),
 
-                    // Address Field
                     CustomTextFormField(
                       controller: _addressController,
                       labelText: 'Address',
                     ),
                     const SizedBox(height: 16.0),
 
-                    // City Field
                     CustomTextFormField(
                       controller: _cityController,
                       labelText: 'City',
                     ),
                     const SizedBox(height: 16.0),
 
-                    // State & ZIP Code Row
                     Row(
                       children: [
                         Expanded(
@@ -145,7 +137,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
                     ),
                     const SizedBox(height: 16.0),
 
-                    // Phone Number Field
                     CustomTextFormField(
                       controller: _phoneNumberController,
                       labelText: 'Phone number',
@@ -153,7 +144,6 @@ class _AddShippingAddressViewState extends State<AddShippingAddressView> {
                     ),
                     const SizedBox(height: 32.0),
 
-                    // Save Button
                   ],
                 ),
               ),
